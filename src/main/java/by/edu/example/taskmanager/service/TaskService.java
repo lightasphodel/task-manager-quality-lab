@@ -38,7 +38,6 @@ public class TaskService {
         }
 
         log.debug("Creating task: requested priority={}", priority);
-        System.out.println("Negative gate test"); // временный дефект для проверки CI
         String normalizedTitle = title.trim();
         String normalizedDescription = description == null ? "" : description.trim();
         TaskPriority effectivePriority = priority == null ? TaskPriority.NORMAL : priority;
