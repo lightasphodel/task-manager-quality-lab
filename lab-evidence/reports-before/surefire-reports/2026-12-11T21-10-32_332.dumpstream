@@ -1,0 +1,5 @@
+# Created at 2026-12-11T21:10:33.404
+Boot Manifest-JAR contains absolute paths in classpath 'D:\labs\3_курс\5_сем\ИППРПО\лаба5\task-manager-quality-lab\target\test-classes'
+Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
+'other' has different root
+

@@ -1,0 +1,27 @@
+{
+    "java":  "java version \"25.0.2\" 2026-01-20 LTS | Java(TM) SE Runtime Environment (build 25.0.2+10-LTS-69) | Java HotSpot(TM) 64-Bit Server VM (build 25.0.2+10-LTS-69, mixed mode, sharing)",
+    "maven":  "Apache Maven 3.9.12 (848fbb4bf2d427b72bdb2471c22fced7ebd9a7a1) | Maven home: D:\\maven\\apache-maven-3.9.12-bin\\apache-maven-3.9.12 | Java version: 25.0.2, vendor: Oracle Corporation, runtime: C:\\Program Files\\Java\\jdk-25.0.2",
+    "commit":  "99b922d",
+    "branch":  "main",
+    "unit":  {
+                 "tests":  11,
+                 "failures":  2,
+                 "errors":  0,
+                 "skipped":  0,
+                 "failed":  [
+                                "TaskPriorityParserTest.wrapsOriginalParsingExceptionAsCause: AssertionFailedError Expected by.edu.example.taskmanager.exception.InvalidTaskPriorityException to be thrown, but nothing was thrown.",
+                                "TaskServiceTest.createRejectsNullOrBlankTitle: AssertionFailedError Unexpected exception type thrown, expected: \u003cby.edu.example.taskmanager.exception.InvalidTaskDataException\u003e but was: \u003cjava.lang.NullPointerException\u003e"
+                            ]
+             },
+    "checkstyle":  1,
+    "pmd":  4,
+    "spotbugs":  1,
+    "rules":  [
+                  "MissingJavadocType (TaskPriorityParser.java:7)",
+                  "UseLocaleWithCaseConversions (TaskPriorityParser.java:12)",
+                  "EmptyCatchBlock (TaskPriorityParser.java:13)",
+                  "UseEqualsToCompareStrings (TaskService.java:35)",
+                  "SystemPrintln (TaskService.java:39)",
+                  "ES_COMPARING_PARAMETER_STRING_WITH_EQ Type (TaskService:35)"
+              ]
+}

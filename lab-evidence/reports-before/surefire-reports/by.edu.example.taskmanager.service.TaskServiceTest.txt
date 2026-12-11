@@ -1,0 +1,21 @@
+-------------------------------------------------------------------------------
+Test set: by.edu.example.taskmanager.service.TaskServiceTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.234 s <<< FAILURE! -- in by.edu.example.taskmanager.service.TaskServiceTest
+by.edu.example.taskmanager.service.TaskServiceTest.createRejectsNullOrBlankTitle -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <by.edu.example.taskmanager.exception.InvalidTaskDataException> but was: <java.lang.NullPointerException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at by.edu.example.taskmanager.service.TaskServiceTest.createRejectsNullOrBlankTitle(TaskServiceTest.java:46)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.NullPointerException: Cannot invoke "String.trim()" because "title" is null
+	at by.edu.example.taskmanager.service.TaskService.create(TaskService.java:40)
+	at by.edu.example.taskmanager.service.TaskService.create(TaskService.java:30)
+	at by.edu.example.taskmanager.service.TaskServiceTest.lambda$createRejectsNullOrBlankTitle$0(TaskServiceTest.java:46)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+

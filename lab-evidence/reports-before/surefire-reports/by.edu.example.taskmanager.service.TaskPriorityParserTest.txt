@@ -1,0 +1,15 @@
+-------------------------------------------------------------------------------
+Test set: by.edu.example.taskmanager.service.TaskPriorityParserTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.143 s <<< FAILURE! -- in by.edu.example.taskmanager.service.TaskPriorityParserTest
+by.edu.example.taskmanager.service.TaskPriorityParserTest.wrapsOriginalParsingExceptionAsCause -- Time elapsed: 0.018 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected by.edu.example.taskmanager.exception.InvalidTaskPriorityException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at by.edu.example.taskmanager.service.TaskPriorityParserTest.wrapsOriginalParsingExceptionAsCause(TaskPriorityParserTest.java:29)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
