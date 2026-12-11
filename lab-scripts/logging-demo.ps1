@@ -45,12 +45,27 @@ function Get-JavaExe {
     return 'java'
 }
 
+function Stop-LeftoverApp {
+    # Останавливает экземпляры учебного приложения, оставшиеся от прерванных запусков.
+    $left = @(Get-CimInstance Win32_Process -Filter "Name='java.exe'" -ErrorAction SilentlyContinue |
+        Where-Object { $_.CommandLine -like '*task-manager-quality-lab-1.0.0.jar*' })
+    foreach ($proc in $left) {
+        Write-Host "Останавливаю оставшийся экземпляр приложения (PID $($proc.ProcessId))" -ForegroundColor Yellow
+        Stop-Process -Id $proc.ProcessId -Force -ErrorAction SilentlyContinue
+    }
+    if ($left.Count -gt 0) { Start-Sleep -Seconds 2 }
+}
+
 function Assert-PortFree {
+    Stop-LeftoverApp
     $busy = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue
     if ($busy) {
         $procId = @($busy)[0].OwningProcess
         $name = (Get-Process -Id $procId -ErrorAction SilentlyContinue).ProcessName
+        $cmd = (Get-CimInstance Win32_Process -Filter "ProcessId=$procId" -ErrorAction SilentlyContinue).CommandLine
         Write-Host "Порт $Port занят процессом $name (PID $procId)." -ForegroundColor Red
+        Write-Host "Командная строка процесса: $cmd" -ForegroundColor Red
+        Write-Host "Можно запустить на другом порту, например: .\lab-scripts\logging-demo.ps1 -Part rotation -Port 8081" -ForegroundColor Yellow
         Write-Host 'Если это Jenkins: откройте PowerShell от имени администратора и выполните  net stop jenkins' -ForegroundColor Yellow
         Write-Host 'После лабораторной запустите его снова:  net start jenkins' -ForegroundColor Yellow
         exit 1
@@ -70,7 +85,7 @@ function Start-App([string] $consoleFile) {
     Assert-PortFree
     $java = Get-JavaExe
     $errFile = $consoleFile -replace '\.txt$', '-stderr.txt'
-    $p = Start-Process -FilePath $java -ArgumentList @('-jar', "`"$jar`"") `
+    $p = Start-Process -FilePath $java -ArgumentList @('-jar', "`"$jar`"", "--server.port=$Port") `
         -WorkingDirectory $root -RedirectStandardOutput $consoleFile -RedirectStandardError $errFile `
         -NoNewWindow -PassThru
     $deadline = (Get-Date).AddSeconds(90)
@@ -80,7 +95,7 @@ function Start-App([string] $consoleFile) {
             $r = Invoke-WebRequest -Uri $base -UseBasicParsing -TimeoutSec 5
             if ($r.StatusCode -eq 200) {
                 Write-Host "Приложение запущено (PID $($p.Id))" -ForegroundColor Green
-                return $p
+                return ,$p
             }
         } catch {
             Start-Sleep -Seconds 2
@@ -91,11 +106,15 @@ function Start-App([string] $consoleFile) {
 }
 
 function Stop-App($p) {
-    if ($p -and -not $p.HasExited) {
-        Stop-Process -Id $p.Id -Force
-        Start-Sleep -Seconds 2
-        Write-Host "Приложение остановлено (PID $($p.Id))"
+    foreach ($proc in @($p)) {
+        if ($proc -is [System.Diagnostics.Process]) {
+            Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+            Write-Host "Приложение остановлено (PID $($proc.Id))"
+        }
     }
+    # Подстраховка: если процесс не удалось остановить по PID, ищем его по командной строке.
+    Stop-LeftoverApp
+    Start-Sleep -Seconds 2
 }
 
 function Get-StatusCode([scriptblock] $request) {

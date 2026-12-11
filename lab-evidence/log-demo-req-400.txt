@@ -1,0 +1,4 @@
+2026-12-11 21:20:26.391 WARN  [http-nio-8080-exec-4] [requestId=demo-req-400] b.e.e.t.web.ApiExceptionHandler - Request rejected: unknown task priority
+2026-12-11 21:23:08.985 WARN  [http-nio-8080-exec-7] [requestId=demo-req-400] b.e.e.t.web.ApiExceptionHandler - Request rejected: unknown task priority
+2026-12-11 21:28:34.245 WARN  [http-nio-8080-exec-4] [requestId=demo-req-400] b.e.e.t.web.ApiExceptionHandler - Request rejected: unknown task priority
+2026-12-11 21:35:56.380 WARN  [http-nio-8080-exec-5] [requestId=demo-req-400] b.e.e.t.web.ApiExceptionHandler - Request rejected: unknown task priority

@@ -1,0 +1,23 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-11 21:35:52.989 INFO  [background-preinit] [requestId=none] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-12-11 21:35:53.080 INFO  [main] [requestId=none] b.e.e.t.TaskManagerApplication - Starting TaskManagerApplication v1.0.0 using Java 25.0.2 with PID 24408 (D:\labs\3_курс\5_сем\ИППРПО\лаба5\task-manager-quality-lab\target\task-manager-quality-lab-1.0.0.jar started by user in D:\labs\3_курс\5_сем\ИППРПО\лаба5\task-manager-quality-lab)
+2026-12-11 21:35:53.082 INFO  [main] [requestId=none] b.e.e.t.TaskManagerApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-11 21:35:54.429 INFO  [main] [requestId=none] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-11 21:35:54.440 INFO  [main] [requestId=none] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-11 21:35:54.441 INFO  [main] [requestId=none] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-11 21:35:54.492 INFO  [main] [requestId=none] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-11 21:35:55.220 INFO  [main] [requestId=none] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-11 21:35:55.316 INFO  [main] [requestId=none] b.e.e.t.TaskManagerApplication - Started TaskManagerApplication in 3.035 seconds (process running for 3.642)
+2026-12-11 21:35:55.749 INFO  [http-nio-8080-exec-1] [requestId=none] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11 21:35:56.288 INFO  [http-nio-8080-exec-2] [requestId=6dafae8f] b.e.e.t.service.TaskService - Task created: id=1, priority=HIGH
+2026-12-11 21:35:56.380 WARN  [http-nio-8080-exec-5] [requestId=demo-req-400] b.e.e.t.web.ApiExceptionHandler - Request rejected: unknown task priority
+2026-12-11 21:35:56.418 WARN  [http-nio-8080-exec-6] [requestId=21c93a42] b.e.e.t.web.ApiExceptionHandler - Task not found: id=999999
